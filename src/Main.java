@@ -1,39 +1,42 @@
+import java.util.Arrays;
+import java.util.Random;
+
 public class Main {
     public static void main(String[] args) {
-//        Item coke=new Item("coke",1.50,"drink");
-//        coke.printItem();
-//        coke.setSize("LARGE");
-//        coke.printItem();
-//        Burger burger=new Burger("regular",4.0);
-//        burger.addTopping("cheese","bacon","mayo");
-//        burger.printItem();
-//        MealOrder firstOrder = new MealOrder("ham", "coke", "fries");
-//        firstOrder.setDrinkSize("LARGE");
-//        firstOrder.addBurgerTopping("cheese", "bacon", "salad");
-//        firstOrder.printItemizedList();
-        MealOrder deluxeBurger= new MealOrder("deluxe","coke","chilly potato");
-        deluxeBurger.addBurgerTopping("cheese","bacon","green chilly","mayo","salad");
-        deluxeBurger.setDrinkSize("large");
-        deluxeBurger.printItemizedList();
+        int[] array1=getRandomArray(10);
+        System.out.println(Arrays.toString(array1));
+        int[] array2=Arrays.copyOf(array1,array1.length);
+        Arrays.sort(array2);
+        System.out.println(Arrays.toString(array2));
+        int[] array3=Arrays.copyOf(array2,array2.length-5);
+        System.out.println(Arrays.toString(array3));
+        int[] array4=Arrays.copyOf(array2,array2.length + 2);
+        System.out.println(Arrays.toString(array4));
+
+        String[] nameChecking={"ram","shyam","rahul","dhiraj","hritik"};
+        Arrays.sort(nameChecking);
+        System.out.println(Arrays.toString(nameChecking));
+        if(Arrays.binarySearch(nameChecking,"hritik")>=0) {
+            System.out.println("name found.");
+        }
+        int[] num1={1,2,3,4,5};
+        int[] num2={1,2,3,4,5};
+        if(Arrays.equals(num1,num2)) {
+            System.out.println("both are equals");
+        }else{
+            System.out.println("both are not equals");
+        }
 
 
-//        Movie newMOvie=new Adventure("Damaal");
-//        newMOvie.watchMovie();
-//        Scanner s = new Scanner(System.in);
-//        while(true) {
-//            System.out.print("enter the type of movie you want:");
-//            String type = s.nextLine();
-//            if ("Qq".contains(type)) {
-//                break;
-//            }
-//            System.out.print("Enter the name of the movie you want:");
-//            String title = s.nextLine();
-//            Movie movie = Movie.getMovie(type, title);
-//            movie.watchMovie();
-//
-//
-//        }
-//    }
 
+
+    }
+    public static int[] getRandomArray(int length) {
+        Random random = new Random();
+        int[] array = new int[length];
+        for (int i = 0; i < array.length; i++) {
+            array[i] = random.nextInt(100);
+        }
+        return array;
     }
 }
