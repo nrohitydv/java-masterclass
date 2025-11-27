@@ -1,42 +1,37 @@
 import java.util.Arrays;
-import java.util.Random;
+import java.util.Scanner;
 
-public class Main {
+public class Main  {
     public static void main(String[] args) {
-        int[] array1=getRandomArray(10);
-        System.out.println(Arrays.toString(array1));
-        int[] array2=Arrays.copyOf(array1,array1.length);
-        Arrays.sort(array2);
-        System.out.println(Arrays.toString(array2));
-        int[] array3=Arrays.copyOf(array2,array2.length-5);
-        System.out.println(Arrays.toString(array3));
-        int[] array4=Arrays.copyOf(array2,array2.length + 2);
-        System.out.println(Arrays.toString(array4));
-
-        String[] nameChecking={"ram","shyam","rahul","dhiraj","hritik"};
-        Arrays.sort(nameChecking);
-        System.out.println(Arrays.toString(nameChecking));
-        if(Arrays.binarySearch(nameChecking,"hritik")>=0) {
-            System.out.println("name found.");
-        }
-        int[] num1={1,2,3,4,5};
-        int[] num2={1,2,3,4,5};
-        if(Arrays.equals(num1,num2)) {
-            System.out.println("both are equals");
-        }else{
-            System.out.println("both are not equals");
-        }
-
-
+        int[] array=readIntegers();
+        System.out.println(Arrays.toString(array));
+        int minimumNumber=findMin(array);
+        System.out.println("Minimum number is "+minimumNumber);
 
 
     }
-    public static int[] getRandomArray(int length) {
-        Random random = new Random();
-        int[] array = new int[length];
-        for (int i = 0; i < array.length; i++) {
-            array[i] = random.nextInt(100);
+
+    public static int[] readIntegers(){
+        Scanner input = new Scanner(System.in);
+        System.out.println("Please enter numbers separated by commas");
+        String num = input.nextLine();
+        String[] splits = num.split(",");
+        int[] nums = new int[splits.length];
+        for(int i = 0; i < splits.length; i++){
+            nums[i]=Integer.parseInt(splits[i].trim());
         }
-        return array;
+        return nums;
+
+
+    }
+    public static int findMin(int[] arr){
+        int min=Integer.MAX_VALUE;
+        for(int el:arr){
+            if(el<min){
+                min=el;
+            }
+
+        }
+        return min;
     }
 }
